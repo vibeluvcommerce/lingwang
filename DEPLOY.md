@@ -2,7 +2,7 @@
 
 | 项 | 值 |
 |---|---|
-| 域名 | `zhangxinshi.com`（`www` 301 到主域，`http` 301 到 `https`） |
+| 域名 | `www.zhangxinshi.com`（`zhangxinshi.com` 301 到 `www`，`http` 301 到 `https`） |
 | 服务器 | Ubuntu 24.04（阿里云，IP 以当前实例为准） |
 | 站点根 | `/opt/server/www`（就是 git 工作区） |
 | 证书 | `/etc/nginx/cert/zhangxinshi.com.pem` + `.key`（阿里云，90 天） |
@@ -40,7 +40,7 @@ sudo chmod +x /opt/server/www/install.sh
 sudo /opt/server/www/install.sh
 ```
 
-`install.sh` 会装 nginx、校验证书与私钥是否配对、渲染 vhost、`nginx -t` 通过后 reload，最后用 `Host: zhangxinshi.com` 对 `https://127.0.0.1/` 自检一次并打印状态码（200 即成功）。
+`install.sh` 会装 nginx、校验证书与私钥是否配对、渲染 vhost、`nginx -t` 通过后 reload，最后用 `Host: www.zhangxinshi.com` 对 `https://127.0.0.1/` 自检一次并打印状态码（200 即成功）。
 
 ## 二、之后每次更新
 
